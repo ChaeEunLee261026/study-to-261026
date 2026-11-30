@@ -31,16 +31,50 @@ print("단어수: ", len(text.split()))
 print("the의 등장 횟수: ", text.lower().split().count('the'))
 print('-'*50)
 
+'''
+참고수식_선생님 답안
+test_text = 'There is the other theme in THE theater'
+replace_test = test_text.replace(' ', '')
+print(replace_test)
+print(len(replace_text))
+
+split_text = test_text.split()
+print(split_text)
+total = 0
+for s in split_text:
+    total += len(S)
+print(total) 
+
+print(len(split_text))
+
+# -- 'the'
+the_count = 0
+for s in split_text:
+    if s.lower() == 'the':
+        the_count += 1
+print(the_count)
+
+print(split_text)
+
+lower_split_text = list(map(str.lower, split_text))
+print(lower_split_text)
+print(lower_split_text.count('the'))
+'''
+
 # 문제3)
 # 전화번호를 '010-1234-5678' 형식으로 입력 받아서
 # 가운데 4자리를 **** 로 바꿔 출력하세요. → 010-****-5678
 
-print("3번 문제")
-number = '010-1234-5678'
-#         0123 4 5678 9 101112  
-result = number[0:4] + '****' + number[8:13]
-print(result)
-print('-'*50)
+'''
+참고수식_선생님 답안
+print(phone[:4])
+(print"****")
+print(phone[-5:1])
+print([phone[:4] + "*****" + phone][-5:1])
+
+splitphone = phone.splt('-')], + "*****"
+print(spliet.p_hone[0
+'''
 
 # 문제4)
 # 상품명과 가격을 '상품명:가격' 형식으로 콤마로 구분해 입력 받아서
