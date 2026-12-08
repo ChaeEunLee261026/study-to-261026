@@ -75,7 +75,8 @@ where student.deptno1 = 101;
 --단,지역번호가 02 는 "SEOUL" , 031 은 "GYEONGGI" , 051 은 "BUSAN" , 052 는 "ULSAN" , 055 는 "GYEONGNAM"입니다.
 select name, tel, 
 	case
-		when substr(tel, 1, 2) = '02' then 'SEOUL'
+		--when substr(tel, 1, 2) = '02' then 'SEOUL'
+		when substr(tel, 1, 3) = '02)' then 'SEOUL'
 		when substr(tel, 1, 3) = '031' then 'GYEONGGI'
 		when substr(tel, 1, 3) = '051' then 'BUSAN'
 		when substr(tel, 1, 3) = '052' then 'ULSAN'
