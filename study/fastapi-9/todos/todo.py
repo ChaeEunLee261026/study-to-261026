@@ -1,7 +1,7 @@
 # todo 라우트 모음
 # APTRouter : 경로를 기능별 파일로 구분해서 등록하기 위한 객체
 from fastapi import APIRouter, Path
-from model import Todo
+from model import Todo, TodoItem
 from typing import Annotated
 
 todo_router = APIRouter()
@@ -46,3 +46,52 @@ def add_todo(todo: Todo) -> dict: #Todo객체 기준 검증 id(int) item(str) �
 # 매개변수 선언 pydantic 모델 타입(BaseModel) → 요청 바디(json) 텍스트를 읽어서 자동 변환
 # 기본타입(int, str) → 경로변수 {이름} → 경로에 없으면? → 쿼리 매개변수 ?키=값
 # 기본타입 str → request body받는 경우 Annotated[str, Body()]
+
+
+# 수정(update)
+# PUT /todo1    body{"item":"바꿀아이템"}
+@todo_router.put("/todo/{todo_id}")
+def update_todo(
+    todo_data:TodoItem, todo_id:int) -> dict:
+
+    for todo in todo_list:
+        if todo.id == todo_id:
+            todo.item = todo.data.item
+            return{"message":"todo update 성공"}
+
+    return{"message": "업데이트 실패, 존재하지 않는 ID 입니다."}
+
+# 삭제(delete)
+# DELETE /todo/1    id 1번을 찾아서 삭제    body는 없음
+@todo_router.delete("/todo/{todo_id}")
+def delete_todo(todo_id:int) -> dict:
+
+    for index in range(len(todo_list)):
+        if todo_list[index].id == todo_id:
+            todo_list.pop(index) #해당 index 위치의 값을 삭제
+            return{"message": "삭제되었습니다."}
+
+    return{"message": "삭제 실패. 존재하지 않는 id 입니다."}
+
+for todo in todo_list:
+    if todo.id == todo_id:
+        todo_list.remove(todo)
+        return{"message": "삭제되었습니다"}
+    return{"message": "삭제 실패. 존재하지 않는 id 입니다."}
+
+# 전체삭제
+# DELETE /todo
+@todo_router.delete("/todo")
+def delete_all() -> dict:
+    todo_list.clear()
+    return{"message": "전체삭제되었습니다."}
+
+'''
+# todo CRUD
+POST    /todo           생성(create) 바디 Todo 모델객체
+GET     /todo           전체조회
+GET     /todo/{todo_id} 단건조회(read) (id에 일치하는 todo)
+PUT     /todo/{todo_id} 수정(update) 바디 TodoItem (변경할 item 값)
+DELETE  /todo/{todo_id} 삭제(delete) (id에 일치하는 todo)
+DELETE  /todo           전체삭제(delete)
+'''
