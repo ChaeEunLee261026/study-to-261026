@@ -69,7 +69,7 @@ def get_todo( request:Request, todo_id: Annotated[int, Path(title="todo 조회�
                                 #dict 타입인 경우
             # return {"todo":todo} 
             # #return todo  #Todo모양 그대로 return   
-            return templates.TemplateResponse(request, "todo.html", {"todos":todo_list}) #화면 연결로 변경
+            return templates.TemplateResponse(request, "todo.html", {"todo":todo_list}) #화면 연결로 변경
 
     # 1) raise HTTPException...     -> FastAPI HTTP 응답
     # 2) return JSONResponse (직접만들어서)  -> FastAPI 응답으로 전송
@@ -83,7 +83,7 @@ def get_todo( request:Request, todo_id: Annotated[int, Path(title="todo 조회�
 # 생성 성공 후 응답 → 상태코드 201 Created
 @todo_router.post("/todo", status_code=status.HTTP_201_CREATED)
 #def add_todo(todo: dict) -> dict:
-def add_todo(todo: Annotated[TodoItem, Form()], request:Request) -> dict:   # Todo 객체 기준 검증  id(int) item(str)    <- 요청 HTTP body json포맷
+def add_todo(todo: Annotated[Todo, Form()], request:Request) -> dict:   # Todo 객체 기준 검증  id(int) item(str)    <- 요청 HTTP body json포맷
     # 화면의 from으로 부터 POST / todo요청 → BODY form 데이터
     # Form 요청 응답받기  
 
