@@ -2,6 +2,11 @@
 fastapi[standard]==0.162.7
 
 # API호출 client 역할
-request==2.34.2
+requests==2.34.2
 
 # pip install -r requirements.txt
+
+# db연동 관련 패키지
+sqlmodel==0.0.50
+psycopg[binary]==3.3.9
+pydantic-settings==2.16.3
