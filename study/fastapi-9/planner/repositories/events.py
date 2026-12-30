@@ -4,6 +4,11 @@ from models.events import Event, EventCreate
 
 EVENT_COLUMNS = " id, title, image, description, tags, location "
 
+# 수정할 수 있는 컬럼
+UPDATABLE_COLUMNS = ("title, image, description, tags, location")
+# updatable
+
+
 # list[str] → json포맷으로 변환하는 함수
 def to_json(tags: list[str]) -> str:
     return json.dumps(tags, ensure_ascii=False) #한글사용
@@ -37,3 +42,43 @@ def create_event(session:Session, item:EventCreate) -> Event:
 
 
     # 모델객체 → dict → **dict
+
+# 단건삭제
+def delete_event(session:Session, event_id:int) -> bool:
+    rowcount = session.exec(text("DELETE FROM event WHERE id=:event_id"), params={"event_id":event_id}).rowcount
+    session.commit()
+    return rowcount == 1 
+
+# 전체삭제
+def delete_all_event(session:Session) -> int: #삭제한 행의 수
+    rowcount = session.exec(text("DELETE FROM event")).rowcount
+    session.commit()
+    return rowcount
+
+# 이벤트 수정
+def update_event(session:Session, event_id:int, data:dict) -> Event | None:
+    # params = {column: data[column] for column in UPDATABLE_COLUMNS}
+    params = {column: data.get(column) for column in UPDATABLE_COLUMNS}
+
+    if params["tags"] is not None:
+        params["tags"] = to_json(params["tags"])
+
+    row = session.exec(text(f'''
+                UPDATE event
+                SET
+                    title = COALESCE(:title, title),
+                    image = COALESCE(:image, image),
+                    description = COALESCE(:description, description),
+                    tags = COALESCE(:tags, tags),
+                    location = COALESCE(:location, location),
+                WHERE
+                    id = :event_id
+                RETURNING {EVENT_COLUMNS}
+                    ''' ), params={**params, "event_id":event_id}).mappings().first()
+    session.commit()
+
+    if row is None:
+        return None
+
+    event = Event.model_validate(row)
+    return event
