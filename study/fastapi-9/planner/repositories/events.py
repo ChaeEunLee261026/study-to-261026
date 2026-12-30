@@ -2,7 +2,7 @@ import json
 from sqlmodel import Session, text
 from models.events import Event, EventCreate
 
-EVENT_COLUMNS = " id, title, image, description, tags, location "
+EVENT_COLUMNS = " id, title, image, description, tags, location, creator_id "
 
 # 수정할 수 있는 컬럼
 UPDATABLE_COLUMNS = ("title, image, description, tags, location")
@@ -19,6 +19,15 @@ def get_events(session:Session) -> list[Event]:
     result = [Event.model_validate(row) for row in rows]
     return result
 
+# 사용자 id 기반으로 보유한 이벤트 목록 조회
+def get_events_by_creator_id(session:Session, creator_id:int) -> list[Event]:
+
+    rows = session.exec(text(f'SELECT {EVENT_COLUMNS} FROM event WHERE creator_id = :creator_id ORDER BY id'),
+                        params={"creator_id":creator_id}).mappings().all()
+    result = [Event.model_validate(row) for row in rows]
+
+    return result
+
 # event 단건조회 key값 기준
 def get_event(session:Session, event_id:int) -> Event | None:
     rows = session.exec(text(f'SELECT {EVENT_COLUMNS} FROM event WHERE id = :event_id'),
@@ -29,8 +38,8 @@ def get_event(session:Session, event_id:int) -> Event | None:
 # event 생성
 def create_event(session:Session, item:EventCreate) -> Event:
     session.exec(text(f'''
-                        INSERT INTO event (title, image, description, tags, location)
-                        VALUES(:title, :image, :description, :tags, :location)
+                        INSERT INTO event (title, image, description, tags, location, creator_id)
+                        VALUES(:title, :image, :description, :tags, :location, :creator_id)
                         RETURNING{EVENT_COLUMNS}'''),
                         params={ **item.model_dump(), "tags":to_json(item.tags) }).mappings().first()
                                                         # 앞에있는 tags key값을 덮어쓰기
