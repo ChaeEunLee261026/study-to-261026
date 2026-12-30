@@ -1,0 +1,85 @@
+
+{% extends "base.html" %}
+
+{% block title %}회원 정보 입력{% endblock %}
+
+{% block content %}
+
+{% if member %}
+    <h2 class="mb-4">회원 정보 수정</h2>
+{% else %}
+    <h2 class="mb-4">회원 추가</h2>
+{% endif %}
+
+
+<div class="card">
+    <div class="card-body">
+
+        <form action="{{ action }}" method="post">
+
+            <div class="mb-3">
+
+                <label class="form-label">이름</label>
+
+                <input
+                    type="text"
+                    name="name"
+                    class="form-control"
+                    value="{{ member.name if member else '' }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">이메일</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    value="{{ member.email if member else '' }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">전화번호</label>
+
+                <input
+                    type="text"
+                    name="phone"
+                    class="form-control"
+                    value="{{ member.phone if member and member.phone else '' }}"
+                >
+
+            </div>
+
+
+            <button type="submit" class="btn btn-primary">
+                저장하기
+            </button>
+
+            <a href="/members" class="btn btn-secondary">
+                목록으로 돌아가기
+            </a>
+
+            {% if member %}
+
+                <a href="/members/{{ member.id }}" class="btn btn-outline-secondary">
+                    상세 화면으로 돌아가기
+                </a>
+
+            {% endif %}
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
