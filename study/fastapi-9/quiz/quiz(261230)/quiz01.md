@@ -39,3 +39,30 @@
 http://127.0.0.1:8000/user/
 http://127.0.0.1:8000/user/stats
 ```
+
+## 문제 1번 쿼리
+
+select * from users;
+select * from event;
+
+select B.title, A.email
+from users A, event B
+where B.creator_id = A.id;
+
+select creator_id, count(*)
+from event
+group by creator_id;
+
+select A.email email, count(B.id) count
+from users A LEFT OUTER JOIN event B
+ON A.id = B.creator_id
+group by A.email
+order by A.email
+
+select 
+tags, tags::text,
+tags::json,  --> json 포맷 그대로
+tags::jsonb  --> jsonb   binary -> 조회 검색 빨라지는 효과
+from event
+where tags::jsonb ? 'python';
+--where tags::text LIKE '%python%';
